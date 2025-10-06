@@ -10,6 +10,9 @@ Aurorbot is a Discord bot built with discord.py that provides slash command func
 - Configured workflow for automatic bot startup
 - Set up secure token storage via DISCORD_BOT_TOKEN environment variable
 - Bot successfully tested and verified working in Discord
+- Added /отправитьпаспорт command for passport system with persistent button interactions
+- Implemented JSON-based passport storage system with automatic numbering
+- Created passport generation with role-based city and guild detection
 
 ## User Preferences
 
@@ -37,6 +40,19 @@ Preferred communication style: Simple, everyday language.
 - Automatically adds footer attribution showing who sent the message
 - **Rationale**: Embeds provide rich, visually appealing messages that stand out in Discord channels
 
+**Command: /отправитьпаспорт**
+- Sends a message with a persistent button for passport generation
+- Uses Discord Views with timeout=None for permanent button functionality
+- Button remains interactive even after bot restarts (persistent views with custom_id)
+- **Rationale**: Provides a self-service passport system for community members
+
+**Passport System**
+- JSON-based storage for passport data (passports.json)
+- Automatic passport numbering starting from 001
+- Role-based city and guild detection from predefined role lists
+- Passport data persists between requests and updates with new roles
+- **Rationale**: Simple file-based storage suitable for community passport management without database overhead
+
 ### Authentication & Security
 - Bot token authentication via environment variable
 - Discord's OAuth2 flow handled by discord.py library
@@ -51,8 +67,8 @@ Preferred communication style: Simple, everyday language.
 
 ### Environment Configuration
 - Bot token expected from environment variables (standard Discord bot pattern)
-- No database or persistent storage currently implemented
-- **Rationale**: Stateless design suitable for simple command execution without data persistence requirements
+- JSON file-based passport storage (passports.json)
+- **Rationale**: Environment-based token storage for security, simple file storage for passport data persistence
 
 ### Runtime
 - Python runtime environment
