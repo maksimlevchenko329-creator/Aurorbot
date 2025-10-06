@@ -1,8 +1,8 @@
-# Aurora Discord Bot
+# Aurorbot Discord Bot
 
 ## Overview
 
-Aurora (Aurorabot) is a Discord bot built with discord.py that provides slash command functionality for sending formatted embed messages. The bot uses Discord's modern interaction system (slash commands) to allow users to create and send customized embedded messages with configurable titles, descriptions, and colors.
+Aurorbot is a Discord bot built with discord.py that provides slash command functionality for sending formatted embed messages. The bot uses Discord's modern interaction system (slash commands) to allow users to create and send customized embedded messages with configurable titles, descriptions, and colors.
 
 ## Recent Changes (October 6, 2025)
 - Implemented /send slash command with full embed support
