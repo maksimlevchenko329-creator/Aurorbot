@@ -17,8 +17,9 @@ client = AuroraBotClient()
 
 @client.event
 async def on_ready():
-    print(f'Бот {client.user} запущен и готов к работе!')
-    print(f'ID бота: {client.user.id}')
+    if client.user:
+        print(f'Бот {client.user} запущен и готов к работе!')
+        print(f'ID бота: {client.user.id}')
 
 @client.tree.command(name="send", description="Отправить красивое сообщение от имени бота в embed-панели")
 @app_commands.describe(
