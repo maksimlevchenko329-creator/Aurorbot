@@ -5,21 +5,21 @@ import os
 class AuroraBotClient(discord.Client):
     def __init__(self):
         intents = discord.Intents.default()
-        intents.message_content = True
         super().__init__(intents=intents)
         self.tree = app_commands.CommandTree(self)
 
     async def setup_hook(self):
+        print("Синхронизация slash-команд...")
         await self.tree.sync()
-        print(f"Slash-команды синхронизированы")
+        print("✅ Slash-команды синхронизированы успешно")
 
 client = AuroraBotClient()
 
 @client.event
 async def on_ready():
     if client.user:
-        print(f'Бот {client.user} запущен и готов к работе!')
-        print(f'ID бота: {client.user.id}')
+        print(f'✅ Бот {client.user.name} ({client.user.id}) успешно запущен!')
+        print(f'🎮 Готов принимать команды в Discord!')
 
 @client.tree.command(name="send", description="Отправить красивое сообщение от имени бота в embed-панели")
 @app_commands.describe(
